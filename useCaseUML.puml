@@ -1,0 +1,102 @@
+
+@startuml Battleship_Class_Diagram
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package "Model" {
+
+    class Board {
+        - SIZE: int
+        - cells: Cell[][]
+        - shipGrid: Ship[][]
+        - ships: List<Ship>
+        + getCell(row: int, col: int): Cell
+        + getShipAt(row: int, col: int): Ship
+        + fireAt(row: int, col: int): ShotResult
+        + isWithinBounds(row: int, col: int): boolean
+        + areAllShipsSunk(): boolean
+        + getRemainingShips(): int
+        + placeShipsRandomly(): void
+    }
+
+    class Cell {
+        - containsShip: boolean
+        - attacked: boolean
+        + getters and setters
+    }
+
+    abstract class Ship {
+        - size: int
+        - hitsTaken: int
+        + recordHit(): void
+        + isSunk(): boolean
+        + getShipType(): String
+    }
+
+    class Battleship {
+        + getShipType(): String
+    }
+
+    class Cruiser {
+        + getShipType(): String
+    }
+
+    class Destroyer {
+        + getShipType(): String
+    }
+}
+
+package "Controller" {
+    class GameController {
+        - board: Board
+        - gameOver: boolean
+        + startNewGame(): void
+        + fireShot(row: int, col: int): ShotResult
+        + getBoard(): Board
+        + isGameOver(): boolean
+        + getRemainingShips(): int
+    }
+}
+
+package "View" {
+    class GameView
+}
+
+package "Util" {
+    enum ShotResult {
+        HIT
+        MISS
+        SUNK
+        ALREADY_ATTACKED
+        INVALID
+        GAME_OVER
+    }
+
+    enum Orientation {
+        HORIZONTAL
+        VERTICAL
+    }
+
+    enum CellState {
+        EMPTY
+        SHIP
+        HIT
+        MISS
+    }
+}
+
+Ship <|-- Battleship
+Ship <|-- Cruiser
+Ship <|-- Destroyer
+
+Board "1" *-- "100" Cell
+Board "1" o-- "6" Ship
+GameController "1" *-- "1" Board
+GameView --> GameController
+
+Board ..> ShotResult
+Board ..> Orientation
+GameView ..> CellState
+
+@enduml

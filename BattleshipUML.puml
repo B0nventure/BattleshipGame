@@ -1,0 +1,26 @@
+
+@startuml MVC_Architecture
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+package "View Layer" {
+    [GameView] as View
+}
+
+package "Controller Layer" {
+    [GameController] as Controller
+}
+
+package "Model Layer" {
+    [Board] as Board
+    [Cell] as Cell
+    [Ship] as Ship
+}
+
+View --> Controller : Player actions\nand display updates
+Controller --> Board : Processes attacks\nand game state
+Board --> Cell : Manages grid cells
+Board --> Ship : Manages fleet
+
+@enduml
